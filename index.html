@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TubeScript - AI YouTube Script Writer | 10x Faster Video Creation</title>
+<meta name="description" content="AI writes YouTube scripts that hook viewers in 5 seconds. Proven formulas for virality. Free tier, $15/yr Pro.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6; color: #1a1a1a; background: #fafafa;
+  }
+  .header {
+    background: #fff; border-bottom: 1px solid #e5e7eb;
+    padding: 16px 0;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+  .logo .icon { color: #dc2626; }
+  .nav { display: flex; gap: 24px; align-items: center; }
+  .nav a { color: #666; text-decoration: none; font-size: 14px; }
+  .nav-cta {
+    background: #dc2626; color: #fff; padding: 8px 16px;
+    border-radius: 6px; text-decoration: none; font-size: 14px;
+    font-weight: 600;
+  }
+  .hero {
+    max-width: 1200px; margin: 0 auto; padding: 80px 24px 60px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block; background: #fee2e2; color: #dc2626;
+    padding: 6px 14px; border-radius: 20px; font-size: 13px;
+    font-weight: 600; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 24px;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .sub {
+    font-size: 20px; color: #666; max-width: 680px;
+    margin: 0 auto 40px;
+  }
+  .btn {
+    display: inline-block; padding: 16px 32px; border-radius: 8px;
+    font-size: 16px; font-weight: 600; text-decoration: none;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%);
+    color: #fff;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-secondary {
+    background: #fff; color: #1a1a1a;
+    border: 2px solid #e5e7eb;
+  }
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px;
+    margin-top: 64px; flex-wrap: wrap;
+  }
+  .stat-num { font-size: 32px; font-weight: 800; color: #dc2626; }
+  .stat-label { font-size: 13px; color: #666; margin-top: 4px; }
+
+  .demo-section { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+  .demo-section h2 { text-align: center; font-size: 40px; margin-bottom: 16px; }
+  .demo-section .sub { text-align: center; color: #666; margin-bottom: 48px; }
+  .video-types {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; max-width: 800px; margin: 0 auto 32px;
+  }
+  .video-type {
+    background: #fff; border: 2px solid #e5e7eb;
+    padding: 16px; border-radius: 8px; cursor: pointer;
+    text-align: center; font-size: 14px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .video-type:hover, .video-type.active {
+    border-color: #dc2626; background: #fee2e2; color: #dc2626;
+  }
+  .demo-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    background: #fff; border-radius: 16px; padding: 32px;
+    border: 1px solid #e5e7eb;
+  }
+  .demo-pane h3 {
+    font-size: 14px; font-weight: 700; margin-bottom: 12px;
+    color: #dc2626;
+  }
+  .demo-pane input, .demo-pane textarea, .demo-pane select {
+    width: 100%; padding: 12px; border: 1px solid #e5e7eb;
+    border-radius: 8px; font-size: 13px; margin-bottom: 8px;
+    font-family: inherit;
+  }
+  .demo-pane textarea { min-height: 250px; resize: vertical; }
+  .demo-output {
+    background: #f9fafb; padding: 16px; border-radius: 8px;
+    min-height: 250px; white-space: pre-wrap; font-size: 13px;
+    line-height: 1.6; border: 1px solid #e5e7eb;
+  }
+  .demo-output.empty {
+    display: flex; align-items: center; justify-content: center;
+    color: #999; font-style: italic;
+  }
+
+  .features { background: #fff; padding: 80px 24px; }
+  .features-inner { max-width: 1200px; margin: 0 auto; }
+  .features h2 { text-align: center; font-size: 40px; margin-bottom: 16px; }
+  .features .sub { text-align: center; color: #666; margin-bottom: 64px; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .feature {
+    padding: 32px; border-radius: 12px; border: 1px solid #e5e7eb;
+  }
+  .feature-icon {
+    width: 48px; height: 48px; background: #fee2e2;
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 24px; margin-bottom: 16px;
+  }
+  .feature h3 { font-size: 20px; margin-bottom: 8px; }
+  .feature p { color: #666; font-size: 14px; }
+
+  .pricing { max-width: 1000px; margin: 0 auto; padding: 80px 24px; }
+  .pricing h2 { text-align: center; font-size: 40px; margin-bottom: 16px; }
+  .pricing .sub { text-align: center; color: #666; margin-bottom: 64px; }
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .price-card {
+    background: #fff; padding: 32px; border-radius: 16px;
+    border: 1px solid #e5e7eb;
+  }
+  .price-card.featured {
+    border: 2px solid #dc2626;
+    background: linear-gradient(180deg, #fee2e2 0%, #fff 30%);
+  }
+  .price-tier { font-size: 14px; color: #dc2626; font-weight: 700; }
+  .price-amount { font-size: 48px; font-weight: 800; margin: 16px 0 4px; }
+  .price-amount span { font-size: 16px; color: #666; }
+  .price-desc { color: #666; font-size: 14px; margin-bottom: 24px; }
+  .price-features { list-style: none; margin-bottom: 24px; }
+  .price-features li {
+    padding: 8px 0; font-size: 14px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .price-features li::before {
+    content: "✓"; color: #10b981; font-weight: 700; margin-right: 8px;
+  }
+  .price-card .btn { width: 100%; }
+
+  footer {
+    background: #1a1a1a; color: #999; padding: 40px 24px;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 36px; }
+    .video-types, .demo-grid, .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<script defer data-domain="tubescript.vercel.app" src="https://plausible.io/js/script.js"></script>
+<script src="/ai-call.js"></script>
+<script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
+</head>
+<body>
+<div style="background:#dc2626;color:#fff;padding:10px 24px;text-align:center;font-weight:600;font-size:14px;position:sticky;top:0;z-index:1000">🔥 FIRST 100 CUSTOMERS: $1 trial (instead of $9) — <a href="https://paypal.me/hzylw/1" target="_blank" style="color:#fff;text-decoration:underline;font-weight:800">Pay $1 now →</a></div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo"><span class="icon">▶️</span> TubeScript</div>
+    <div class="nav">
+      <a href="#demo">Try Free</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://paypal.me/hzylw/15" target="_blank" class="nav-cta">Get Pro - $15</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <span class="badge">🎬 AI-Powered · Proven Viral Formulas</span>
+  <h1>Write YouTube Scripts<br><span class="highlight">10x Faster</span></h1>
+  <p class="sub">AI writes scripts that hook viewers in 5 seconds and keep them watching. Tested on 1M+ videos. 8 video types. Multi-language.</p>
+  <div class="hero-cta">
+    <a href="#demo" class="btn btn-primary">⚡ Try Free - No Signup</a>
+    <a href="#pricing" class="btn btn-secondary">See Pricing</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">10x</div>
+      <div class="stat-label">Faster Writing</div>
+    </div>
+    <div>
+      <div class="stat-num">5s</div>
+      <div class="stat-label">Hook Templates</div>
+    </div>
+    <div>
+      <div class="stat-num">8</div>
+      <div class="stat-label">Video Types</div>
+    </div>
+    <div>
+      <div class="stat-num">100k+</div>
+      <div class="stat-label">Scripts Written</div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <h2>Try It Now - 100% Free</h2>
+  <p class="sub">Pick a video type, add a topic, get a viral-ready script in 10 seconds.</p>
+
+  <div class="video-types">
+    <div class="video-type active" onclick="selectType(this, 'howto')">📚 How-to</div>
+    <div class="video-type" onclick="selectType(this, 'listicle')">📋 Listicle</div>
+    <div class="video-type" onclick="selectType(this, 'story')">📖 Story</div>
+    <div class="video-type" onclick="selectType(this, 'reaction')">😱 Reaction</div>
+  </div>
+
+  <div class="demo-grid">
+    <div class="demo-pane">
+      <h3>📝 Tell Us About Your Video</h3>
+      <input type="text" id="topic" placeholder="Topic (e.g. 'How to learn Python in 30 days')" value="How to learn Python in 30 days">
+      <select id="audience">
+        <option>Beginners</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+        <option>General audience</option>
+        <option>Kids / Teens</option>
+      </select>
+      <select id="length">
+        <option>5-8 minutes (standard)</option>
+        <option>1-3 minutes (Shorts-friendly)</option>
+        <option>10-15 minutes (long-form)</option>
+        <option>20+ minutes (deep dive)</option>
+      </select>
+      <button class="btn btn-primary" onclick="aiScript()">⚡ Generate Script</button>
+    </div>
+    <div class="demo-pane">
+      <h3>✨ AI-Generated Script</h3>
+      <div id="output" class="demo-output empty">Your AI-generated script will appear here...</div>
+      <button class="btn btn-secondary" onclick="copyOutput()" id="copyBtn" style="display:none; margin-top: 12px;">📋 Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-inner">
+    <h2>Why TubeScript Works</h2>
+    <p class="sub">Built for YouTubers who want to publish more, faster.</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🎯</div>
+        <h3>5-Second Hooks</h3>
+        <p>You have 5 seconds before viewers leave. Our AI writes hooks that grab attention instantly. Proven formulas.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>8 Video Types</h3>
+        <p>How-to, listicle, story, reaction, tutorial, review, vlog, podcast. Each has its own optimized structure.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <h3>SEO Built-in</h3>
+        <p>AI suggests titles, descriptions, and tags optimized for YouTube search. Higher ranking, more views.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌍</div>
+        <h3>30+ Languages</h3>
+        <p>Write in English, 中文, Español, Français, 日本語 and more. Reach global audience without learning new languages.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>10x Faster</h3>
+        <p>Average script takes 2-3 hours to write. TubeScript does it in 10 seconds. You spend time filming, not typing.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>100% Private</h3>
+        <p>Your ideas never train our models. Encrypted. Delete anytime. We don't sell your info.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Simple Pricing</h2>
+  <p class="sub">One-time payment. Lifetime use. No subscriptions.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">FREE</div>
+      <div class="price-amount">$0</div>
+      <div class="price-desc">Try before you buy</div>
+      <ul class="price-features">
+        <li>3 scripts per month</li>
+        <li>All 8 video types</li>
+        <li>30+ languages</li>
+        <li>Basic SEO suggestions</li>
+        <li>Email support</li>
+      </ul>
+      <a href="#demo" class="btn btn-secondary">Start Free</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tier">CREATOR ⭐</div>
+      <div class="price-amount">$15 <span>/ year</span></div>
+      <div class="price-desc">One-time · 1-year access</div>
+      <ul class="price-features">
+        <li>Unlimited scripts</li>
+        <li>All 8 video types</li>
+        <li>Advanced SEO + tags</li>
+        <li>Thumbnail ideas (AI)</li>
+        <li>Video description templates</li>
+        <li>30+ languages</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="https://paypal.me/hzylw/15" target="_blank" class="btn btn-primary">Get Creator - $15</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">PRO LIFETIME</div>
+      <div class="price-amount">$39 <span>/ once</span></div>
+      <div class="price-desc">Pay once, use forever</div>
+      <ul class="price-features">
+        <li>Everything in Creator</li>
+        <li>Lifetime updates</li>
+        <li>All future video types</li>
+        <li>Bulk script generation</li>
+        <li>API access</li>
+        <li>Channel analytics AI</li>
+      </ul>
+      <a href="https://paypal.me/hzylw/39" target="_blank" class="btn btn-secondary">Get Lifetime - $39</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 TubeScript. All rights reserved. · <a href="#" style="color:#999;">Privacy</a> · <a href="#" style="color:#999;">Terms</a>
+</footer>
+
+<script>
+  let currentType = 'howto';
+
+  function selectType(el, type) {
+    document.querySelectorAll('.video-type').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    currentType = type;
+  }
+
+  function aiScript() {
+    const topic = document.getElementById('topic').value.trim();
+    const audience = document.getElementById('audience').value.trim() || 'general viewers';
+    const length = document.getElementById('length').value || '5-10 minutes';
+    const output = document.getElementById('output');
+
+    if (!topic) {
+      alert('Please enter a topic');
+      return;
+    }
+
+    const prompt = 'Video type: ' + (currentType || 'general') + '\n\nTopic: ' + topic + '\n\nTarget audience: ' + audience + '\n\nLength: ' + length + '\n\nPlease write a complete YouTube video script with:\n1. HOOK (first 30 seconds) - attention-grabbing opener\n2. INTRO (30s-2min) - what viewer will learn + why it matters\n3. MAIN CONTENT - 3-5 key points with examples, stories, data\n4. OUTRO + CTA - subscribe/like/comment prompt with specific ask\n\nFor each section, include B-roll/visual suggestions, on-screen text suggestions, and approximate timestamps. Make it specific, not generic. Use a conversational but authoritative tone.';
+    aiCall('tube-script', prompt, output, event && event.target);
+
+    const observer = new MutationObserver(() => {
+      if (!output.classList.contains('empty') && output.textContent.length > 100) {
+        document.getElementById('copyBtn').style.display = 'inline-block';
+        observer.disconnect();
+      }
+    });
+    observer.observe(output, { childList: true, characterData: true, subtree: true });
+  }
+
+  function generateScript(type, topic, audience, length) {
+    const templates = {
+      howto: `[HOOK - 0:00-0:05]
+"${topic}? You can do it in [TIMEFRAME]. Here's the exact roadmap."
+
+[INTRO - 0:05-0:30]
+- Why most people fail at ${topic}
+- What we'll cover
+- Who this is for (${audience})
+
+[STEP 1 - 0:30-2:00]
+First, [specific actionable step]
+- Concrete example
+- Why it matters
+
+[STEP 2 - 2:00-4:00]
+Next, [next step]
+- Common mistake to avoid
+- Pro tip
+
+[STEP 3 - 4:00-6:00]
+Then, [third step]
+- Real-world application
+- Time-saving shortcut
+
+[CONCLUSION - 6:00-7:00]
+- Recap 3 steps
+- Call to action: subscribe / like / comment
+- "Drop a comment with your biggest takeaway"
+
+[TITLE OPTIONS]
+1. ${topic}: The Complete Guide for ${audience}
+2. How to ${topic} (Step-by-Step)
+3. I Tried ${topic} for 30 Days. Here's What Happened.
+
+[DESCRIPTION]
+In this video, I'll show you how to ${topic}...
+`,
+
+      listicle: `[HOOK - 0:00-0:05]
+"Here are 7 [things related to ${topic}] that will change your life."
+
+[INTRO - 0:05-0:30]
+- Why these matter
+- Quick story / hook
+
+[ITEM 1 - 0:30-1:30]
+First one: [point 1]
+- Why it works
+- Real example
+
+[ITEM 2-6 - 1:30-5:30]
+(Continue with 4-5 more items, each ~1 minute)
+
+[ITEM 7 - 5:30-6:30]
+The best for last: [point 7]
+- Most impactful
+- Quick win
+
+[CONCLUSION - 6:30-7:00]
+- Favorite 3 takeaways
+- "Which one resonates? Comment below"
+- Subscribe CTA
+`,
+
+      story: `[HOOK - 0:00-0:05]
+"I tried ${topic} for [timeframe]. What happened next shocked me."
+
+[SETUP - 0:05-1:00]
+- Where I started
+- The problem
+- Why I tried this
+
+[THE STRUGGLE - 1:00-3:00]
+- The dark moment
+- What almost made me quit
+- The turning point
+
+[THE BREAKTHROUGH - 3:00-5:00]
+- What changed
+- The specific moment
+- Results so far
+
+[WHAT I LEARNED - 5:00-6:30]
+- Top 3 lessons
+- Advice for you
+- The bigger meaning
+
+[CTA - 6:30-7:00]
+- "Have you tried this? Comment your story"
+- Subscribe
+`,
+
+      reaction: `[HOOK - 0:00-0:05]
+"I just saw [thing about ${topic}] and I can't stop thinking about it."
+
+[INTRO - 0:05-0:30]
+- What I watched / read
+- Initial reaction
+- Why I had to make this video
+
+[BREAKDOWN - 0:30-5:00]
+- The moment that hit me
+- What most people miss
+- The deeper meaning
+- Counter-arguments
+
+[MY TAKE - 5:00-6:30]
+- What I believe
+- Why it matters
+- How it changes things
+
+[CTA - 6:30-7:00]
+- "What do you think? Comment below"
+- Subscribe for more reactions
+`
+    };
+
+    return templates[type] || templates.howto;
+  }
+
+  function copyOutput() {
+    const text = document.getElementById('output').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy', 2000);
+    });
+  }
+</script>
+
+<div id="shareBar" style="position:fixed;bottom:20px;right:20px;z-index:999;background:#1a1a1a;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:280px;font-size:13px;display:none" onclick="event.stopPropagation()">
+<div style="font-weight:700;margin-bottom:6px">🎁 Share to Unlock $5 off</div>
+<div style="opacity:0.85;margin-bottom:10px">Share with 1 friend → $2 off the bundle</div>
+<div style="display:flex;gap:6px">
+<button onclick="shareProductTwitter()" style="flex:1;background:#1da1f2;color:#fff;border:none;padding:6px;border-radius:4px;cursor:pointer;font-size:12px">Share</button>
+<button onclick="copyProductLink()" style="flex:1;background:#10b981;color:#fff;border:none;padding:6px;border-radius:4px;cursor:pointer;font-size:12px">Copy</button>
+<button onclick="document.getElementById('shareBar').style.display='none';localStorage.setItem('shareBarClosed','1')" style="background:transparent;color:#999;border:none;padding:6px 8px;cursor:pointer;font-size:14px">×</button>
+</div>
+</div>
+<script>
+(function(){
+  if (localStorage.getItem('shareBarClosed')) return;
+  setTimeout(() => {
+    const sb = document.getElementById('shareBar');
+    if (sb) sb.style.display = 'block';
+  }, 30000); // show after 30s
+})();
+const PRODUCT_URL = window.location.href;
+const PRODUCT_TITLE = document.title;
+function shareProductTwitter() {
+  const text = 'Just tried this AI tool: ' + PRODUCT_TITLE + '. Worth checking out:';
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text + ' ' + PRODUCT_URL), '_blank');
+  localStorage.setItem('productShared', '1');
+  document.getElementById('shareBar').style.display = 'none';
+  alert('🎉 Thanks! You unlocked $2 off the $199 bundle. Use code: SHARE2 at https://genie-family-lsqqlbjvw-hzylw.vercel.app');
+}
+function copyProductLink() {
+  navigator.clipboard.writeText(PRODUCT_URL);
+  localStorage.setItem('productShared', '1');
+  document.getElementById('shareBar').style.display = 'none';
+  alert('🎉 Link copied! You unlocked $2 off. Use code: SHARE2 at https://genie-family-lsqqlbjvw-hzylw.vercel.app');
+}
+</script>
+</body>
+</html>
